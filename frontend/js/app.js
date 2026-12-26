@@ -7,8 +7,6 @@ import { createVoiceRecognizer, isSpeechSupported } from "/js/voiceController.js
 import { parseVoiceTranscript, SPEECH_LOCALES } from "/js/voiceParser.js";
 
 const languageSelect = document.getElementById("language-select");
-const checkHealthBtn = document.getElementById("check-health-btn");
-const healthStatusEl = document.getElementById("health-status");
 const listingFormSection = document.getElementById("listing-form-section");
 const formHeadingEl = document.getElementById("form-heading");
 const listingForm = document.getElementById("listing-form");
@@ -1556,22 +1554,6 @@ async function updateTransactionStatus(txId, status) {
   }
 }
 
-async function checkBackendHealth() {
-  try {
-    const response = await fetch("/api/health");
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
-
-    const data = await response.json();
-    const label = t("status_connected", "Backend connected");
-    healthStatusEl.textContent = `${label} (${data.phase})`;
-  } catch (error) {
-    console.error("Health check failed:", error);
-    healthStatusEl.textContent = t("status_error", "Could not connect to backend");
-  }
-}
-
 // Event listeners
 languageSelect.addEventListener("change", (event) => {
   recognizer.stop();
@@ -1665,7 +1647,6 @@ cancelEditBtn.addEventListener("click", () => {
   formFeedbackEl.textContent = "";
 });
 addDemoBtn.addEventListener("click", handleAddDemoSample);
-checkHealthBtn.addEventListener("click", checkBackendHealth);
 
 tabButtons.forEach((btn) => {
   btn.addEventListener("click", () => switchTab(btn.dataset.tab));
