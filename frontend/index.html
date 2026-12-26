@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Ensures proper scaling on mobile phone screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoiceFarm — Phase 6</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23165c32'/%3E%3Cpath d='M32 48V24m0 0c0-8 7-14 16-14-1 9-7 15-16 14zm0 6c0-7-6-13-14-13 1 8 6 13 14 13z' stroke='%23fef3c7' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Accessibility: keyboard users can skip straight to main content -->
+  <a href="#main-content" class="skip-link" data-i18n="skip_to_content">
+    Skip to main content
+  </a>
+
+  <main id="main-content" tabindex="-1" class="app-shell">
+    <!-- Top hero header with brand emblem and language selector -->
+    <header class="app-header">
+      <div class="brand-row">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21V9" />
+            <path d="M12 9c0-4 3.5-7 8-7-.5 4.5-3.5 7.5-8 7z" />
+            <path d="M12 13c0-3.5-3-6.5-7-6.5.5 4 3 6.5 7 6.5z" />
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <h1 data-i18n="app_title">VoiceFarm</h1>
+          <p class="subtitle" data-i18n="subtitle">
+            Voice-first marketplace for Indian farmers (Phase 6: Full Local Demo)
+          </p>
+        </div>
+      </div>
+
+      <div class="language-bar">
+        <label for="language-select" data-i18n="language_label">Language</label>
+        <select id="language-select" aria-label="Select language">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+          <option value="te">తెలుగు (Telugu)</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- Clear notice that the app runs in local Demo / Test mode -->
+    <section class="notice-card" aria-live="polite">
+      <div class="notice-badge-row">
+        <span class="notice-dot" aria-hidden="true"></span>
+        <strong data-i18n="demo_badge">PHASE 6 — LOCAL LEARNING &amp; DEMO MODE</strong>
+      </div>
+      <p data-i18n="demo_notice">
+        Local learning mode: farmers, buyers, mandi reference prices, listings, and transactions are stored in your local SQLite database for testing only. No real-world mandi feeds or real payments are used.
+      </p>
+    </section>
+
+    <!-- Mobile-first sticky section navigation tabs -->
+    <nav class="tab-bar" role="tablist" aria-label="VoiceFarm Sections">
+      <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="panel-market" data-tab="market">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M3 9l2-4h14l2 4v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9z" />
+          <path d="M9 21V12h6v9" />
+        </svg>
+        <span data-i18n="tab_market">Market</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-mandi" data-tab="mandi">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M3 3v18h18" />
+          <path d="M7 14l4-4 4 3 5-6" />
+        </svg>
+        <span data-i18n="tab_mandi">Mandi Prices</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-profiles" data-tab="profiles">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+        <span data-i18n="tab_profiles">Profiles</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-transactions" data-tab="transactions">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <path d="M7 9h10M7 13h6" />
+        </svg>
+        <span data-i18n="tab_transactions">Orders</span>
+      </button>
+    </nav>
+
+    <!-- PANEL 1: MARKET (Voice + Listing Form + Discovery + Demo Interests) -->
+    <section id="panel-market" class="tab-panel" role="tabpanel">
+      <!-- Voice Input, Audio/Photo Smart Capture & Manual Fallback -->
+      <section class="card voice-card" aria-labelledby="voice-heading">
+        <div class="section-header">
+          <h2 id="voice-heading" class="section-title" data-i18n="voice_heading">
+            Voice &amp; Gemini AI Input
+          </h2>
+          <span id="ai-status-badge" class="ai-status-pill is-local" data-i18n="ai_status_checking">
+            Checking AI...
+          </span>
+        </div>
+        <p class="hint-text" data-i18n="voice_hint">
+          Speak naturally (even with quintals or location), attach a crop photo, or type below.
+        </p>
+
+        <div class="voice-actions-row">
+          <button type="button" id="voice-btn" class="btn btn-voice-active" data-i18n="btn_tap_speak">
+            Tap to Speak
+          </button>
+          <button type="button" id="ai-record-btn" class="btn btn-ai-record" data-i18n="btn_ai_record" disabled>
+            Record Audio (Gemini AI)
+          </button>
+        </div>
+        <p id="voice-status" class="status-text" aria-live="polite" data-i18n="voice_ready">
+          Ready — tap to speak in the selected language
+        </p>
+
+        <div class="fallback-box">
+          <label for="voice-transcript" data-i18n="label_transcript">
+            Spoken Text / Manual Fallback
+          </label>
+          <textarea
+            id="voice-transcript"
+            rows="2"
+            placeholder="Type or edit spoken text here..."
+            data-i18n-placeholder="placeholder_transcript"
+          ></textarea>
+
+          <div class="field-group">
+            <label for="crop-photo-input" data-i18n="label_crop_photo">
+              Crop Photo (Optional — Gemini AI)
+            </label>
+            <input
+              id="crop-photo-input"
+              class="file-input"
+              type="file"
+              accept="image/*"
+              capture="environment"
+            />
+            <div id="crop-photo-preview-wrap" class="photo-preview-wrap" hidden>
+              <img id="crop-photo-preview" class="photo-preview-thumb" alt="Selected crop preview" />
+              <button type="button" id="clear-photo-btn" class="btn-small" data-i18n="btn_clear_photo">
+                Remove Photo
+              </button>
+            </div>
+          </div>
+
+          <button type="button" id="parse-text-btn" class="btn btn-secondary" data-i18n="btn_fill_from_text">
+            Smart Fill Form
+          </button>
+          <p id="voice-parse-feedback" class="status-text" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- Create / Edit Listing Form -->
+      <section id="listing-form-section" class="card" aria-labelledby="form-heading">
+        <h2 id="form-heading" class="section-title" data-i18n="form_heading">
+          Add Crop Listing (Demo)
+        </h2>
+
+        <form id="listing-form" class="listing-form">
+          <div class="field-group">
+            <label for="farmer-profile-select" data-i18n="label_select_farmer">
+              Select Farmer Profile (Optional)
+            </label>
+            <select id="farmer-profile-select">
+              <option value="" data-i18n="option_manual_entry">-- Enter Manually --</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="crop-name" data-i18n="label_crop">Crop Name</label>
+            <input id="crop-name" name="crop_name" type="text" required maxlength="80" placeholder="e.g. [DEMO] Crop" data-i18n-placeholder="placeholder_crop" />
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="quantity-kg" data-i18n="label_quantity">Quantity (kg)</label>
+              <input id="quantity-kg" name="quantity_kg" type="number" step="0.1" min="0.1" required placeholder="10" />
+            </div>
+
+            <div class="field-group">
+              <label for="price-inr" data-i18n="label_price">Price (₹ / kg)</label>
+              <input id="price-inr" name="price_inr_per_kg" type="number" step="0.5" min="0" required placeholder="0" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="seller-label" data-i18n="label_seller">Seller Label (Demo)</label>
+            <input id="seller-label" name="seller_label" type="text" required maxlength="80" placeholder="[DEMO] Test Farmer" data-i18n-placeholder="placeholder_seller" />
+          </div>
+
+          <div class="field-group">
+            <label for="location-label" data-i18n="label_location">Location Label (Demo)</label>
+            <input id="location-label" name="location_label" type="text" required maxlength="80" placeholder="[DEMO] Test Village" data-i18n-placeholder="placeholder_location" />
+          </div>
+
+          <div class="form-actions-row">
+            <button type="submit" id="save-listing-btn" class="btn btn-primary" data-i18n="btn_save_listing">
+              Save Demo Listing
+            </button>
+            <button type="button" id="cancel-edit-btn" class="btn btn-ghost" hidden data-i18n="btn_cancel_edit">
+              Cancel Edit
+            </button>
+          </div>
+          <p id="form-feedback" class="status-text" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- Buyer Discovery & Filtering -->
+      <section class="card" aria-labelledby="listings-heading">
+        <div class="section-header">
+          <h2 id="listings-heading" class="section-title" data-i18n="listings_heading">
+            Discover Listings (Local DB)
+          </h2>
+          <button type="button" id="add-demo-btn" class="btn-small" data-i18n="btn_add_demo">
+            + Demo Sample
+          </button>
+        </div>
+
+        <form id="filter-form" class="filter-bar" role="search">
+          <div class="field-group">
+            <label for="filter-search" data-i18n="filter_search_label">Search crop or location</label>
+            <input id="filter-search" type="search" maxlength="80" placeholder="Search..." data-i18n-placeholder="placeholder_search" />
+          </div>
+
+          <div class="field-row-3">
+            <div class="field-group">
+              <label for="filter-language" data-i18n="filter_language_label">Language</label>
+              <select id="filter-language">
+                <option value="" data-i18n="filter_all_languages">All Languages</option>
+                <option value="en">English</option>
+                <option value="hi">हिन्दी</option>
+                <option value="te">తెలుగు</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="filter-input-mode" data-i18n="filter_input_mode_label">Mode</label>
+              <select id="filter-input-mode">
+                <option value="" data-i18n="filter_all_modes">All Modes</option>
+                <option value="voice">Voice</option>
+                <option value="manual">Manual</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="filter-max-price" data-i18n="filter_max_price_label">Max ₹/kg</label>
+              <input id="filter-max-price" type="number" min="0" step="1" placeholder="Any" data-i18n-placeholder="placeholder_max_price" />
+            </div>
+          </div>
+
+          <div class="filter-actions">
+            <button type="submit" class="btn btn-secondary" data-i18n="btn_apply_filters">
+              Filter Listings
+            </button>
+            <button type="button" id="clear-filters-btn" class="btn btn-ghost" data-i18n="btn_clear_filters">
+              Reset
+            </button>
+          </div>
+        </form>
+
+        <p id="results-count" class="results-count" aria-live="polite"></p>
+        <p id="market-order-toast" class="status-text" aria-live="polite"></p>
+
+        <div id="listings-container" class="listings-list">
+          <p class="status-text" data-i18n="listings_loading">Loading listings...</p>
+        </div>
+      </section>
+    </section>
+
+    <!-- PANEL 2: MANDI REFERENCE PRICES (User-Entered / Demo Board) -->
+    <section id="panel-mandi" class="tab-panel" role="tabpanel" hidden>
+      <section class="card" aria-labelledby="mandi-heading">
+        <h2 id="mandi-heading" class="section-title" data-i18n="mandi_heading">
+          Mandi Reference Prices (Demo Board)
+        </h2>
+        <p class="interest-notice" data-i18n="mandi_disclaimer">
+          REFERENCE / DEMO ONLY — Add test mandi rates locally to practice price comparisons. Not live government market data.
+        </p>
+
+        <form id="mandi-form" class="listing-form">
+          <div class="field-group">
+            <label for="mandi-crop" data-i18n="label_crop">Crop Name</label>
+            <input id="mandi-crop" type="text" required maxlength="80" placeholder="e.g. [DEMO] Crop" data-i18n-placeholder="placeholder_crop" />
+          </div>
+
+          <div class="field-group">
+            <label for="mandi-market" data-i18n="label_mandi_market">Mandi / Market Label</label>
+            <input id="mandi-market" type="text" required maxlength="80" placeholder="[DEMO] Sample Mandi" data-i18n-placeholder="placeholder_mandi_market" />
+          </div>
+
+          <div class="field-row-3">
+            <div class="field-group">
+              <label for="mandi-min" data-i18n="label_mandi_min">Min ₹/kg</label>
+              <input id="mandi-min" type="number" min="0" step="0.5" required placeholder="0" />
+            </div>
+            <div class="field-group">
+              <label for="mandi-modal" data-i18n="label_mandi_modal">Modal ₹/kg</label>
+              <input id="mandi-modal" type="number" min="0" step="0.5" required placeholder="0" />
+            </div>
+            <div class="field-group">
+              <label for="mandi-max" data-i18n="label_mandi_max">Max ₹/kg</label>
+              <input id="mandi-max" type="number" min="0" step="0.5" required placeholder="0" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" data-i18n="btn_save_mandi">
+            Save Reference Price
+          </button>
+          <p id="mandi-feedback" class="status-text" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="card">
+        <h3 class="section-title" data-i18n="mandi_list_heading">Saved Reference Prices</h3>
+        <div class="field-group spaced-field">
+          <label for="mandi-search" data-i18n="mandi_search_label">Search crop or mandi</label>
+          <input id="mandi-search" type="search" maxlength="80" placeholder="Search..." data-i18n-placeholder="placeholder_search" />
+        </div>
+        <div id="mandi-container" class="listings-list"></div>
+      </section>
+    </section>
+
+    <!-- PANEL 3: FARMER & BUYER PROFILES -->
+    <section id="panel-profiles" class="tab-panel" role="tabpanel" hidden>
+      <!-- Farmer Profiles -->
+      <section class="card" aria-labelledby="farmers-heading">
+        <h2 id="farmers-heading" class="section-title" data-i18n="farmers_heading">
+          Farmer Profiles (Local Demo)
+        </h2>
+        <form id="farmer-form" class="listing-form">
+          <div class="field-group">
+            <label for="farmer-name" data-i18n="label_profile_name">Name / Label</label>
+            <input id="farmer-name" type="text" required maxlength="80" placeholder="[DEMO] Test Farmer" data-i18n-placeholder="placeholder_seller" />
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label for="farmer-location" data-i18n="label_location">Location Label (Demo)</label>
+              <input id="farmer-location" type="text" required maxlength="80" placeholder="[DEMO] Test Village" data-i18n-placeholder="placeholder_location" />
+            </div>
+            <div class="field-group">
+              <label for="farmer-lang" data-i18n="label_preferred_lang">Language</label>
+              <select id="farmer-lang">
+                <option value="en">English</option>
+                <option value="hi">हिन्दी</option>
+                <option value="te">తెలుగు</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" data-i18n="btn_add_farmer">
+            Add Farmer Profile
+          </button>
+          <p id="farmer-feedback" class="status-text" aria-live="polite"></p>
+        </form>
+        <div id="farmers-container" class="listings-list spaced-top"></div>
+      </section>
+
+      <!-- Buyer Profiles -->
+      <section class="card" aria-labelledby="buyers-heading">
+        <h2 id="buyers-heading" class="section-title" data-i18n="buyers_heading">
+          Buyer Profiles (Local Demo)
+        </h2>
+        <form id="buyer-form" class="listing-form">
+          <div class="field-group">
+            <label for="buyer-name" data-i18n="label_profile_name">Name / Label</label>
+            <input id="buyer-name" type="text" required maxlength="80" placeholder="[DEMO] Sample Buyer" data-i18n-placeholder="interest_buyer_placeholder" />
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label for="buyer-location" data-i18n="label_location">Location Label (Demo)</label>
+              <input id="buyer-location" type="text" required maxlength="80" placeholder="[DEMO] Sample Market" data-i18n-placeholder="placeholder_mandi_market" />
+            </div>
+            <div class="field-group">
+              <label for="buyer-lang" data-i18n="label_preferred_lang">Language</label>
+              <select id="buyer-lang">
+                <option value="en">English</option>
+                <option value="hi">हिन्दी</option>
+                <option value="te">తెలుగు</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-secondary" data-i18n="btn_add_buyer">
+            Add Buyer Profile
+          </button>
+          <p id="buyer-feedback" class="status-text" aria-live="polite"></p>
+        </form>
+        <div id="buyers-container" class="listings-list spaced-top"></div>
+      </section>
+    </section>
+
+    <!-- PANEL 4: DEMO TRANSACTIONS -->
+    <section id="panel-transactions" class="tab-panel" role="tabpanel" hidden>
+      <section class="card" aria-labelledby="tx-heading">
+        <h2 id="tx-heading" class="section-title" data-i18n="tx_heading">
+          Demo Transactions (Local SQLite)
+        </h2>
+        <p class="interest-notice" data-i18n="tx_disclaimer">
+          DEMO ORDERS ONLY — Created when you accept a buyer interest on a listing. No real money or payments are processed.
+        </p>
+        <div class="field-group spaced-top">
+          <label for="tx-status-filter" data-i18n="tx_filter_label">Filter by Status</label>
+          <select id="tx-status-filter">
+            <option value="" data-i18n="tx_filter_all">All Statuses</option>
+            <option value="accepted" data-i18n="tx_status_accepted">Accepted</option>
+            <option value="completed" data-i18n="tx_status_completed">Completed</option>
+            <option value="cancelled" data-i18n="tx_status_cancelled">Cancelled</option>
+          </select>
+        </div>
+        <p id="tx-summary" class="results-count spaced-top"></p>
+        <div id="transactions-container" class="listings-list"></div>
+      </section>
+    </section>
+
+    <!-- Backend Health Check -->
+    <section class="card health-card">
+      <button type="button" id="check-health-btn" class="btn btn-secondary" data-i18n="check_backend_btn">
+        Check Backend Connection
+      </button>
+      <p id="health-status" class="status-text" aria-live="polite" data-i18n="status_waiting">
+        Not checked yet
+      </p>
+    </section>
+  </main>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

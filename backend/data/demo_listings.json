@@ -1,0 +1,17 @@
+{
+  "is_demo": true,
+  "disclaimer": "DEMO DATA ONLY — Fictional placeholder structure for Phase 1 setup testing. Not real mandi prices, farmers, buyers, or transactions.",
+  "items": [
+    {
+      "id": "demo-001",
+      "is_demo": true,
+      "crop_name": "[DEMO] Sample Crop Placeholder",
+      "quantity_kg": 10,
+      "price_inr_per_kg": 50,
+      "seller_label": "[DEMO] Placeholder Seller",
+      "location_label": "[DEMO] Sample Region",
+      "language": "en",
+      "note": "Placeholder record to verify JSON loading in Phase 1."
+    }
+  ]
+}
