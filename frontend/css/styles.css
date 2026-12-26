@@ -376,6 +376,7 @@ main:focus {
   background-color: var(--bg-subtle);
   border: 1px solid var(--border-light);
 }
+.photo-preview-wrap[hidden] { display: none; }
 
 .photo-preview-thumb {
   width: 64px;
@@ -767,6 +768,7 @@ main:focus {
   flex-direction: column;
   gap: 10px;
 }
+.interest-drawer[hidden] { display: none; }
 
 .interest-notice {
   font-size: 0.82rem;
